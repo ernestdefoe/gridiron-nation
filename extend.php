@@ -135,8 +135,14 @@ $extenders = [
                         'gridiron-nation.newest_member',
                         300,
                         function () {
+                            // whereNotNull: PostgreSQL sorts NULL joined_at FIRST
+                            // in a DESC order (MySQL/SQLite sort it last), so a
+                            // member with no join date would win. id breaks ties
+                            // between members who joined in the same second.
                             $user = User::query()
+                                ->whereNotNull('joined_at')
                                 ->orderByDesc('joined_at')
+                                ->orderByDesc('id')
                                 ->first(['id', 'username', 'avatar_url', 'joined_at']);
 
                             if (! $user) {

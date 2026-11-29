@@ -86,4 +86,16 @@ class ForumPayloadTest extends TestCase
 
         $this->assertSame(['id' => 3, 'username' => 'rookie', 'displayName' => 'rookie', 'avatarUrl' => null], $newest);
     }
+
+    #[Test]
+    public function a_tie_on_join_time_goes_to_the_later_account_and_no_join_date_never_wins()
+    {
+        // Members who join in the same second tie on joined_at, and PostgreSQL
+        // sorts a NULL joined_at first in a DESC order.
+        $db = $this->database();
+        $db->table('users')->whereIn('id', [1, 3])->update(['joined_at' => Carbon::parse('2026-01-01 12:00:00')]);
+        $db->table('users')->insert(['id' => 4, 'username' => 'nodate', 'email' => 'nodate@machine.local', 'password' => '', 'is_email_confirmed' => 1, 'joined_at' => null]);
+
+        $this->assertSame(3, $this->forum()['gridironNewestMember']['id']);
+    }
 }
