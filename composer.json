@@ -39,7 +39,12 @@
                 "name": "fas fa-football",
                 "backgroundColor": "#B22222",
                 "color": "#fff"
-            }
+            },
+            "optional-dependencies": [
+                "ramon/colored",
+                "ernestdefoe/recruiting",
+                "flarum/realtime"
+            ]
         }
     },
     "require-dev": {
