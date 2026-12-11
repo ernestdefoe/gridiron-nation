@@ -1,8 +1,6 @@
 import app from 'flarum/forum/app';
 import { extend, override } from 'flarum/common/extend';
 import classList from 'flarum/common/utils/classList';
-import Model from 'flarum/common/Model';
-import Discussion from 'flarum/common/models/Discussion';
 import IndexPage from 'flarum/forum/components/IndexPage';
 import PageStructure from 'flarum/forum/components/PageStructure';
 import IndexSidebar from 'flarum/forum/components/IndexSidebar';
@@ -165,24 +163,11 @@ function gnDecoVnode(picked, opacity) {
  *   - GridIronHero stats       — ONLINE tile opens a dropdown of online users
  */
 app.initializers.add('ernestdefoe-gridiron-nation', () => {
-  wireDiscussionModel();
   wireWelcomeHero();
   wireDiscussionHero();
   wireDiscussionList();
   wireSidebar();
 });
-
-function wireDiscussionModel() {
-  // ── 0. Expose `discussion.likesCount()` on the Discussion model ──────────
-  // The Schema field is registered in extend.php (DiscussionResource),
-  // but the API attribute doesn't automatically materialize as a JS
-  // accessor on the model. flarum/likes does the same dance for Post:
-  //   new Extend.Model(Post).attribute('likesCount')
-  // We do the imperative equivalent here so GNDiscussionCard can read
-  // `discussion.likesCount()` instead of `discussion.attribute('likesCount')`,
-  // matching the existing `commentCount()`/`title()`/etc. style.
-  Discussion.prototype.likesCount = Model.attribute('likesCount');
-}
 
 function wireWelcomeHero() {
   // ── 0.5. Mobile nav: rely on Flarum's native @phone pattern ──────────────
