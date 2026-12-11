@@ -177,8 +177,8 @@ $extenders = [
 // ── Optional flarum/likes integration ─────────────────────────────────────
 // flarum/likes ships `PostWasLiked` / `PostWasUnliked` events that fire
 // every time a like is added or removed. We listen for both and update
-// `discussions.likes_count` in lockstep. Gated on `class_exists` so the
-// extension boots cleanly on a forum that doesn't have flarum/likes —
+// `discussions.likes_count` in lockstep. Only while flarum/likes is enabled, so
+// the extension boots cleanly on a forum that doesn't have it —
 // the migration still adds the column (it stays at 0) and the field is
 // still exposed (it returns 0), the listener just doesn't register.
 //
@@ -188,10 +188,11 @@ $extenders = [
 // array can't be used — an instance method pair isn't a valid PHP `callable`
 // without an instance, so `Extend\Event::listen`'s `callable|string` type
 // rejects it; the `Class@method` string form is the idiomatic alternative.)
-if (class_exists(\Flarum\Likes\Event\PostWasLiked::class)) {
-    $extenders[] = (new Extend\Event())
-        ->listen(\Flarum\Likes\Event\PostWasLiked::class, SyncDiscussionLikesCount::class.'@whenPostLiked')
-        ->listen(\Flarum\Likes\Event\PostWasUnliked::class, SyncDiscussionLikesCount::class.'@whenPostUnliked');
-}
+$extenders[] = (new Extend\Conditional())
+    ->whenExtensionEnabled('flarum-likes', fn () => [
+        (new Extend\Event())
+            ->listen(\Flarum\Likes\Event\PostWasLiked::class, SyncDiscussionLikesCount::class.'@whenPostLiked')
+            ->listen(\Flarum\Likes\Event\PostWasUnliked::class, SyncDiscussionLikesCount::class.'@whenPostUnliked'),
+    ]);
 
 return $extenders;

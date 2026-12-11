@@ -355,7 +355,7 @@ function wireSidebar() {
   override(IndexPage.prototype, 'sidebar', function (original) {
     const showLive = app.forum.attribute('gridiron-nation.widget_live_scores') !== false;
     const showTrending = app.forum.attribute('gridiron-nation.widget_trending') !== false;
-    const showRecruits = app.forum.attribute('gridiron-nation.widget_top_recruits') !== false;
+    const showRecruits = app.forum.attribute('gridiron-nation.widget_top_recruits') !== false && 'ernestdefoe-recruiting' in flarum.extensions;
 
     return [
       original(),

@@ -17,6 +17,8 @@
         "guzzlehttp/guzzle": "^7.0"
     },
     "suggest": {
+        "flarum/likes": "Keeps the discussion like counts on the cards up to date",
+        "flarum/tags": "Tag chips on the discussion cards",
         "ramon/colored": "Per-tag color tinting on the hero + discussion list border stripes. GridIron Nation wires the data-colored-border=left/full integration without competing with the hero gradient.",
         "ernestdefoe/recruiting": "Powers the Top Recruits sidebar widget with live CollegeFootballData.com data + On3 photo headshots. Without this extension installed, the widget is hidden.",
         "flarum/realtime": "Self-hosted websocket daemon for live discussion list / notification / typing-indicator updates. GridIron Nation hides the 'N updates available' banner so the list refreshes silently."
@@ -43,7 +45,9 @@
             "optional-dependencies": [
                 "ramon/colored",
                 "ernestdefoe/recruiting",
-                "flarum/realtime"
+                "flarum/realtime",
+                "flarum/likes",
+                "flarum/tags"
             ]
         }
     },
