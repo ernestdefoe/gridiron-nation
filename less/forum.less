@@ -2782,7 +2782,12 @@ a.GN-trending-item {
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
 }
 
+// 🚨 One above the title. The badges come BEFORE the title in the DOM and are
+// only drawn below it by `order`. Chrome stacks equal z-indexes in that
+// order-modified order, Safari in DOM order, so in Safari the title covered a
+// badge's tooltip ("Sticky" under the title: Wil Vincent, 2026-12-16).
 .DiscussionHero-badges {
+  z-index: 3;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
