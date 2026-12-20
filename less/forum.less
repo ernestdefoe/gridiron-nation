@@ -253,7 +253,7 @@ body,
     // 320px stays within the narrowest phones; margin-left is half the
     // width so it stays centered under the header.
     width: 320px !important;
-    margin-left: -160px !important;
+    margin-inline-start: -160px !important;
     font-family: 'DM Sans', sans-serif;
     font-weight: 700;
 
@@ -282,8 +282,8 @@ body,
   .IndexPage-nav .item-nav {
     position: fixed;
     top: 0;
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     z-index: 1001;
     pointer-events: none;
 
@@ -398,7 +398,8 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
   width: 100%;
   max-width: 640px;
   margin: 0;
-  padding: 6px 6px 6px 22px;
+  padding-block: 6px;
+  padding-inline: 22px 6px;
   min-height: 58px;
   background: rgba(255, 255, 255, 0.98);
   border: 0;
@@ -546,8 +547,8 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
   &::after {
     content: '';
     position: absolute;
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     bottom: 0;
     height: 6px;
     background: repeating-linear-gradient(
@@ -729,7 +730,7 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
   + .GN-scoreSlot::before {
     content: '';
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     top: 12%;
     bottom: 12%;
     width: 1px;
@@ -909,7 +910,7 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
   // High enough to sit above the pill nav row + page content the popover now
   // overlaps once it extends past the (no-longer-clipping) hero bottom edge.
   z-index: 200;
-  text-align: left;
+  text-align: start;
 
   // Arrow pointing back up at the slot, centered now that the
   // popover anchors to the slot's center.
@@ -917,12 +918,12 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
     content: '';
     position: absolute;
     top: -7px;
-    left: 50%;
-    margin-left: -6px;
+    inset-inline-start: 50%;
+    margin-inline-start: -6px;
     width: 12px;
     height: 12px;
     background: inherit;
-    border-left: 1px solid var(--border-color, @gn-border);
+    border-inline-start: 1px solid var(--border-color, @gn-border);
     border-top: 1px solid var(--border-color, @gn-border);
     transform: rotate(45deg);
   }
@@ -1035,7 +1036,7 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
 .TagTile .TagIcon {
   width: auto !important;
   min-width: 1.6em;
-  margin-right: 22px !important;
+  margin-inline-end: 22px !important;
   text-align: center;
 }
 
@@ -1070,7 +1071,7 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
 
 .IndexPage-nav .Button-label,
 .Dropdown-menu .Button-label {
-  padding-left: 0 !important;
+  padding-inline-start: 0 !important;
 }
 
 // ── Discussion list — GridIron Nation-native showcase cards ─────────────────
@@ -1123,14 +1124,17 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
   //
   // Two stacked shadows so the accent doesn't fight the existing
   // `&:hover { box-shadow: ... }`:
-  box-shadow: inset 4px 0 0 var(--gn-accent-color);
+  // The stripe sits on the start edge: the right one in a right-to-left forum.
+  --gn-stripe: 4px;
+  &:dir(rtl) { --gn-stripe: -4px; }
+  box-shadow: inset var(--gn-stripe) 0 0 var(--gn-accent-color);
 
   transition: border-color @gn-transition, box-shadow @gn-transition, transform @gn-transition;
 
   &:hover {
     border-color: rgba(@gn-primary, 0.4);
     box-shadow:
-      inset 4px 0 0 var(--gn-accent-color),
+      inset var(--gn-stripe) 0 0 var(--gn-accent-color),
       0 4px 16px rgba(@gn-primary, 0.08);
     transform: translateY(-1px);
   }
@@ -1144,7 +1148,7 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
 
   &--sticky {
     box-shadow:
-      inset 4px 0 0 var(--gn-accent-color),
+      inset var(--gn-stripe) 0 0 var(--gn-accent-color),
       0 0 0 1px rgba(@gn-primary, 0.25);
   }
   &--locked { opacity: 0.85; }
@@ -1162,7 +1166,8 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
     // Left padding pushes content past the inset box-shadow stripe
     // (the previous flex layout had a 4px accent column outside the
     // body — we replicate that gap with padding-left).
-    padding: 16px 18px 14px 22px;
+    padding-block: 16px 14px;
+    padding-inline: 22px 18px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -1216,7 +1221,7 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    margin-left: 4px;
+    margin-inline-start: 4px;
   }
 
   &-tagPill {
@@ -1283,7 +1288,7 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
-    margin-left: 4px;
+    margin-inline-start: 4px;
 
     > .Button {
       width: 28px;
@@ -1392,7 +1397,7 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
     font-weight: 600;
     color: var(--muted-color, @gn-muted);
     text-decoration: none;
-    padding-left: 4px;
+    padding-inline-start: 4px;
 
     &:hover, &:focus {
       color: @gn-primary;
@@ -1514,13 +1519,15 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
 @media (max-width: 900px) {
   .GN-showcaseCard {
     max-width: 100%;
-    &-body { padding: 14px 16px 12px 20px; gap: 7px; }
+    &-body { padding-block: 14px 12px;
+ padding-inline: 20px 16px; gap: 7px; }
   }
 }
 
 @media (max-width: 767.98px) {
   .GN-showcaseCard {
-    &-body { padding: 13px 14px 12px 18px; gap: 6px; }
+    &-body { padding-block: 13px 12px;
+ padding-inline: 18px 14px; gap: 6px; }
     &-title { font-size: 1rem; line-height: 1.22; }
     &-excerpt { font-size: 0.88rem; -webkit-line-clamp: 2; }
     &-replyBtn { display: none; }   // tighten the meta row on phone
@@ -1550,7 +1557,7 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
       -webkit-box-orient: vertical;
       // Indent under the avatar so the snippet visually attaches to
       // the author chip above (22px avatar + 10px chip gap = 32px).
-      padding-left: 32px;
+      padding-inline-start: 32px;
       line-height: 1.35;
     }
   }
@@ -1558,7 +1565,8 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
 
 @media (max-width: 540px) {
   .GN-showcaseCard {
-    &-body { padding: 12px 12px 11px 16px; gap: 5px; }
+    &-body { padding-block: 12px 11px;
+ padding-inline: 16px 12px; gap: 5px; }
     &-title { font-size: 0.95rem; }
     &-excerpt { font-size: 0.82rem; }
     &-more { display: none; }
@@ -1592,8 +1600,8 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
 // track HEIGHT, so internal padding pushes it out of bounds. Desktop only.
 @media (min-width: 768px) {
   .DiscussionPage-nav .PostStreamScrubber {
-    margin-left: auto;
-    margin-right: auto;
+    margin-inline-start: auto;
+    margin-inline-end: auto;
   }
 }
 
@@ -1717,7 +1725,16 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
   // dashes. 18px gives the dashes room to read as a divider rather
   // than an outline on the heading.
   .Post-main {
-    padding-left: 18px;
+    padding-inline-start: 18px;
+  }
+
+  // Core pads a post on its right and not its left above phone width (a physical shorthand, even
+  // in 2.1), so in a right-to-left forum the end-side punch hole bit the first letter of every
+  // line. The same padding by reading side: unchanged left to right, mirrored right to left.
+  // Phones are left alone: core already pads them by reading side.
+  @media (min-width: 768px) {
+    padding-inline-start: 0;
+    padding-inline-end: var(--post-padding);
   }
 
   // Push the avatar past the left punch hole. The left mask-image
@@ -1727,7 +1744,7 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
   // gets sliced in half. 28px padding-left on .Post-side places the
   // avatar entirely clear of the cutout with a small visual gutter.
   .Post-side {
-    padding-left: 28px;
+    padding-inline-start: 28px;
   }
 
   // ── Ticket-stub tint ─────────────────────────────────────────────────────
@@ -1744,6 +1761,17 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
     transparent calc(~"var(--avatar-column-width) - 4px"),
     transparent 100%
   );
+
+  // The stub is on the avatar's side: the right one in a right-to-left forum.
+  &:dir(rtl) {
+    background-image: linear-gradient(
+      270deg,
+      rgba(0, 0, 0, 0.035) 0,
+      rgba(0, 0, 0, 0.035) calc(~"var(--avatar-column-width) - 4px"),
+      transparent calc(~"var(--avatar-column-width) - 4px"),
+      transparent 100%
+    );
+  }
 
   &:hover {
     box-shadow: @gn-shadow-md;
@@ -1769,9 +1797,9 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
     position: absolute;
     top: 12px;
     bottom: 12px;
-    left: calc(~"var(--avatar-column-width) - 2px");
+    inset-inline-start: calc(~"var(--avatar-column-width) - 2px");
     width: 0;
-    border-left: 2px dashed currentColor;
+    border-inline-start: 2px dashed currentColor;
     opacity: 0.22;
     pointer-events: none;
     z-index: 1;
@@ -1786,6 +1814,10 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
   // its punch-holes and the OP edge stay.
   @media (max-width: 767.98px) {
     background-image: none;
+
+    &:dir(rtl) {
+      background-image: none;
+    }
 
     &::before {
       content: none;
@@ -1817,7 +1849,7 @@ body:has(.BespokeHeaderNav) .GN-heroNav {
 // `border: 1px solid` shorthand above. Color falls back through
 // --colored-color → --primary-color → @gn-primary.
 .Post.CommentPost.Post--by-start-user {
-  border-left: 3px solid var(--colored-color, var(--primary-color, @gn-primary)) !important;
+  border-inline-start: 3px solid var(--colored-color, var(--primary-color, @gn-primary)) !important;
 }
 
 // First post in the stream gets a slightly stronger shadow tier so the
@@ -2143,6 +2175,10 @@ select {
   display: flex;
   width: max-content;            // grows to fit the doubled game list
   animation: gn-ticker linear infinite;
+  // Only while it moves: the reduced-motion row below stays still in both directions.
+  @media (prefers-reduced-motion: no-preference) {
+    &:dir(rtl) { animation-name: gn-ticker-rtl; }
+  }
   // animation-duration is set inline from JS based on game count
 
   // Respect prefers-reduced-motion — show all games as a static row
@@ -2156,6 +2192,12 @@ select {
 @keyframes gn-ticker {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
+}
+// In a right-to-left forum the doubled list runs from the right, so the second copy sits to the
+// left of the first: the track slides right by half to loop the same way.
+@keyframes gn-ticker-rtl {
+  from { transform: translateX(0); }
+  to   { transform: translateX(50%); }
 }
 
 .GN-scorecard {
@@ -2215,7 +2257,7 @@ select {
     font-weight: 800;
     font-size: 1.25rem;
     min-width: 32px;
-    text-align: right;
+    text-align: end;
     color: var(--body-color);
     font-variant-numeric: tabular-nums;
   }
@@ -2238,7 +2280,7 @@ select {
     white-space: nowrap;
     flex: 1 1 auto;
     min-width: 0;
-    text-align: right;
+    text-align: end;
   }
 }
 
@@ -2479,7 +2521,7 @@ a.GN-trending-item {
   // these stray buttons and pushed them further in.)
   .Page:not(.IndexPage):not(.Page--vertical) .IndexPage-nav .Dropdown-menu > li > button:not(.Button--primary) {
     justify-content: flex-start;
-    padding-left: 0;
+    padding-inline-start: 0;
     gap: 15px;
     color: var(--sidenav-color, var(--muted-color));
 
@@ -2647,7 +2689,7 @@ a.GN-trending-item {
   // justify-content on .GN-discussionHero-icons), so wide wordmark glyphs
   // (fa-kit team logos like fa-lsu) stay fully visible instead of bleeding
   // off the right of the viewport and getting cut mid-letter.
-  right: 16px;
+  inset-inline-end: 16px;
   top: 50%;
   transform: translateY(-50%);
   list-style: none;
@@ -2660,7 +2702,7 @@ a.GN-trending-item {
     display: none;
   }
   @media (max-width: 767px) {
-    right: 8px;
+    inset-inline-end: 8px;
   }
 }
 
@@ -2756,7 +2798,7 @@ a.GN-trending-item {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  text-align: left;
+  text-align: start;
   gap: 12px;
 }
 
@@ -3194,7 +3236,7 @@ a.GN-trending-item {
 // would draw a second parallel colored bar outside our internal accent
 // strip. Override to zero — only our card-internal accent paints.
 html[data-colored-border='left'] .DiscussionListItem {
-  border-left: 0;
+  border-inline-start: 0;
 }
 
 // Left-stripe mode: the card's `--gn-accent-color` already defaults to
