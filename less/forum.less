@@ -2488,10 +2488,9 @@ a.GN-trending-item {
 // ── Desktop left nav sidebar (Members / Tags / etc.) ────────────────────────
 // On non-index pages the IndexSidebar shows as a left nav at the core default
 // width, which truncates long conference names ("Southeastern Conference").
-// Widen it, give every row a fixed-width icon column so the labels line up
-// regardless of glyph width, and let labels wrap as a safety net so nothing is
-// ever cut off. Excludes the IndexPage, whose .Page-sidebar is the 280px
-// widget stack handled above.
+// Widen it, and let labels wrap as a safety net so nothing is ever cut off.
+// Excludes the IndexPage, whose .Page-sidebar is the 280px widget stack
+// handled above.
 @media (min-width: 768px) {
   // Scope strictly to the IndexSidebar nav-list (.IndexPage-nav). A bare
   // `.Page:not(.IndexPage) .Page-sidebar` also matches the DISCUSSION page's
@@ -2505,9 +2504,20 @@ a.GN-trending-item {
   // Capping it at 320px squeezed whatever lived there into a 320px box: with
   // Bespoke's tile nav that was a two-by-two grid of tiles instead of a row,
   // on the tags page only, and only with both themes enabled.
-  .Page:not(.IndexPage):not(.Page--vertical) .Page-sidebar:has(.IndexPage-nav) {
-    width: 320px;
-    flex-basis: 320px;
+  //
+  // 🚨 Through core's own --sidebar-width, not a width on the column: core
+  // sizes the menu inside it from the same variable, so a wider column alone
+  // left the menu at 260px and cut long names off beside 60px of nothing.
+  // From 992px only: below that core draws the menu as a strip across the
+  // page, which a 320px box squeezed.
+  @media (min-width: 992px) {
+    .Page:not(.IndexPage):not(.Page--vertical):has(.Page-sidebar .IndexPage-nav) {
+      --sidebar-width: 320px;
+    }
+
+    .Page:not(.IndexPage):not(.Page--vertical) .IndexPage-nav .Dropdown-menu > li > a {
+      white-space: normal;
+    }
   }
 
   // 🚨 The nav rows are LinkButtons (`<a>`, no `.Button` class), and core lays
