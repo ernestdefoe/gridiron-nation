@@ -49,11 +49,15 @@ return [
              * aborted on "Table 'discussions' doesn't exist" on any forum with a
              * table prefix, which means the extension could not be installed
              * there at all. getTablePrefix() is '' when no prefix is set.
+             *
+             * 🚨 "AS" before the updated table's alias: MySQL, MariaDB and
+             * PostgreSQL do without it, SQLite calls that a syntax error, and
+             * the theme could not be enabled there.
              */
             $p = $db->getTablePrefix();
 
             $db->statement(
-                "UPDATE {$p}discussions d
+                "UPDATE {$p}discussions AS d
                  SET likes_count = (
                      SELECT COUNT(*) FROM {$p}post_likes pl
                      INNER JOIN {$p}posts p ON p.id = pl.post_id

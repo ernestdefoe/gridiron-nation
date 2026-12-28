@@ -59,4 +59,31 @@ class LikesCountTest extends TestCase
         $this->like(false);
         $this->assertSame(0, $this->likesCount());
     }
+
+    /** The harness enables the theme before flarum/likes' table exists, so the backfill never ran in a test. */
+    #[Test]
+    public function installing_the_theme_counts_the_likes_already_there()
+    {
+        $this->prepareDatabase([
+            Discussion::class => [
+                ['id' => 2, 'title' => 'No likes here', 'created_at' => Carbon::now(), 'user_id' => 1, 'first_post_id' => 3, 'comment_count' => 1],
+            ],
+            Post::class => [
+                ['id' => 2, 'discussion_id' => 1, 'number' => 2, 'user_id' => 1, 'type' => 'comment', 'content' => '<t><p>Halftime</p></t>', 'created_at' => Carbon::now()],
+                ['id' => 3, 'discussion_id' => 2, 'number' => 1, 'user_id' => 1, 'type' => 'comment', 'content' => '<t><p>Quiet</p></t>', 'created_at' => Carbon::now()],
+            ],
+            'post_likes' => [
+                ['post_id' => 1, 'user_id' => 1, 'created_at' => Carbon::now()],
+                ['post_id' => 1, 'user_id' => 2, 'created_at' => Carbon::now()],
+                ['post_id' => 2, 'user_id' => 2, 'created_at' => Carbon::now()],
+            ],
+        ]);
+        $this->app();
+
+        $migration = require __DIR__.'/../../../migrations/2026_05_27_140000_add_likes_count_to_discussions.php';
+        $migration['up']($this->database()->getSchemaBuilder());
+
+        $counts = $this->database()->table('discussions')->orderBy('id')->pluck('likes_count', 'id')->map(fn ($n) => (int) $n)->all();
+        $this->assertSame([1 => 3, 2 => 0], $counts);
+    }
 }
