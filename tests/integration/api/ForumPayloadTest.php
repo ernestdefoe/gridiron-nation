@@ -84,7 +84,17 @@ class ForumPayloadTest extends TestCase
     {
         $newest = $this->forum()['gridironNewestMember'];
 
-        $this->assertSame(['id' => 3, 'username' => 'rookie', 'displayName' => 'rookie', 'avatarUrl' => null], $newest);
+        $this->assertSame(['id' => 3, 'username' => 'rookie', 'slug' => 'rookie', 'displayName' => 'rookie', 'avatarUrl' => null], $newest);
+    }
+
+    #[Test]
+    public function the_newest_members_link_works_on_a_forum_whose_addresses_use_ids()
+    {
+        $this->setting('slug_driver_Flarum\\User\\User', 'id');
+
+        $newest = $this->forum()['gridironNewestMember'];
+
+        $this->assertSame(200, $this->send($this->request('GET', '/u/'.($newest['slug'] ?? $newest['username'])))->getStatusCode());
     }
 
     #[Test]

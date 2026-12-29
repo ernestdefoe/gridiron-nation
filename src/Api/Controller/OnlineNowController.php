@@ -5,6 +5,7 @@ namespace Ernestdefoe\GridironNation\Api\Controller;
 use Carbon\Carbon;
 use Ernestdefoe\GridironNation\Pictures;
 use Flarum\Http\RequestUtil;
+use Flarum\Http\SlugManager;
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as CacheRepository;
 use Laminas\Diactoros\Response\JsonResponse;
@@ -39,6 +40,7 @@ class OnlineNowController implements RequestHandlerInterface
         private readonly CacheRepository $cache,
         private readonly LoggerInterface $log,
         private readonly Pictures $pictures,
+        private readonly SlugManager $slugs,
     ) {
     }
 
@@ -98,13 +100,17 @@ class OnlineNowController implements RequestHandlerInterface
             ->take(12)
             ->values();
 
+        $slugs = $this->slugs->forResource(User::class);
+
         return [
             'count' => $visible->count(),
             'users' => $visible->map(fn (User $u) => [
                 'id' => (int) $u->id,
                 'displayName' => $u->display_name ?: $u->username,
                 'avatarUrl' => $this->pictures->of($u),
-                'slug' => $u->username,
+                'username' => $u->username,
+                // The profile address: a forum may use ids in it.
+                'slug' => $slugs->toSlug($u),
             ])->all(),
         ];
     }

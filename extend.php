@@ -19,6 +19,7 @@ use Flarum\Api\Resource\ForumResource;
 use Flarum\Api\Schema;
 use Flarum\Discussion\Discussion;
 use Flarum\Extend;
+use Flarum\Http\SlugManager;
 use Flarum\Post\Post;
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as CacheRepository;
@@ -153,6 +154,8 @@ $extenders = [
                             return [
                                 'id' => (int) $user->id,
                                 'username' => $user->username,
+                                // The profile address: a forum may use ids in it.
+                                'slug' => resolve(SlugManager::class)->forResource(User::class)->toSlug($user),
                                 'displayName' => $user->display_name ?: $user->username,
                                 'avatarUrl' => resolve(Pictures::class)->of($user),
                             ];

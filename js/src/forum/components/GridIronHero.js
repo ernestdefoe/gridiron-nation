@@ -128,8 +128,9 @@ export default class GridIronHero extends Component {
         id: String(u.id),
         type: 'users',
         attributes: {
-          username: u.slug,
-          displayName: u.displayName || u.slug,
+          username: u.username,
+          slug: u.slug,
+          displayName: u.displayName || u.username,
           avatarUrl: u.avatarUrl || null,
         },
       });
@@ -180,7 +181,7 @@ export default class GridIronHero extends Component {
    * routes to the user's profile.
    */
   newestScoreSlot(user, label) {
-    const href = app.route('user', { username: user.username });
+    const href = app.route('user', { username: user.slug || user.username });
 
     return m(
       'a.GN-scoreSlot.GN-newestWrap',

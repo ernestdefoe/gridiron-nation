@@ -52,4 +52,16 @@ class OnlineNowTest extends TestCase
         $this->assertSame(['normal'], array_column($body['users'], 'slug'), 'Not the member hiding their status, nor the one away an hour');
         $this->assertSame(1, $body['count']);
     }
+
+    #[Test]
+    public function profile_links_work_on_a_forum_whose_addresses_use_ids()
+    {
+        $this->setting('slug_driver_Flarum\\User\\User', 'id');
+
+        $user = json_decode((string) $this->online(2)->getBody(), true)['users'][0];
+
+        $this->assertSame('normal', $user['username']);
+        $this->assertSame(404, $this->send($this->request('GET', '/u/'.$user['username']))->getStatusCode());
+        $this->assertSame(200, $this->send($this->request('GET', '/u/'.$user['slug']))->getStatusCode());
+    }
 }
