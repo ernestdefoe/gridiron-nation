@@ -21,7 +21,8 @@
         "flarum/tags": "Tag chips on the discussion cards",
         "ramon/colored": "Per-tag color tinting on the hero + discussion list border stripes. GridIron Nation wires the data-colored-border=left/full integration without competing with the hero gradient.",
         "ernestdefoe/recruiting": "Powers the Top Recruits sidebar widget with live CollegeFootballData.com data + On3 photo headshots. Without this extension installed, the widget is hidden.",
-        "flarum/realtime": "Self-hosted websocket daemon for live discussion list / notification / typing-indicator updates. GridIron Nation hides the 'N updates available' banner so the list refreshes silently."
+        "flarum/realtime": "Self-hosted websocket daemon for live discussion list / notification / typing-indicator updates. GridIron Nation hides the 'N updates available' banner so the list refreshes silently.",
+        "ianm/gravatar": "The newest and online members show the same Gravatar pictures as the rest of the forum."
     },
     "autoload": {
         "psr-4": {
@@ -47,14 +48,16 @@
                 "ernestdefoe/recruiting",
                 "flarum/realtime",
                 "flarum/likes",
-                "flarum/tags"
+                "flarum/tags",
+                "ianm/gravatar"
             ]
         }
     },
     "require-dev": {
         "flarum/likes": "^2.0",
         "flarum/phpstan": "^2.0",
-        "flarum/testing": "^2.0"
+        "flarum/testing": "^2.0",
+        "ianm/gravatar": "^2.0"
     },
     "scripts": {
         "test": [

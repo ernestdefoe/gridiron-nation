@@ -3,6 +3,7 @@
 namespace Ernestdefoe\GridironNation\Api\Controller;
 
 use Carbon\Carbon;
+use Ernestdefoe\GridironNation\Pictures;
 use Flarum\Http\RequestUtil;
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as CacheRepository;
@@ -37,6 +38,7 @@ class OnlineNowController implements RequestHandlerInterface
     public function __construct(
         private readonly CacheRepository $cache,
         private readonly LoggerInterface $log,
+        private readonly Pictures $pictures,
     ) {
     }
 
@@ -89,7 +91,7 @@ class OnlineNowController implements RequestHandlerInterface
             ->where('last_seen_at', '>=', $cutoff)
             ->orderByDesc('last_seen_at')
             ->limit(32)
-            ->get(['id', 'username', 'avatar_url', 'last_seen_at', 'preferences']);
+            ->get(['id', 'username', 'email', 'avatar_url', 'last_seen_at', 'preferences']);
 
         $visible = $users
             ->filter(fn (User $u) => $u->getPreference('discloseOnline', true) !== false)
@@ -101,7 +103,7 @@ class OnlineNowController implements RequestHandlerInterface
             'users' => $visible->map(fn (User $u) => [
                 'id' => (int) $u->id,
                 'displayName' => $u->display_name ?: $u->username,
-                'avatarUrl' => $u->avatar_url,
+                'avatarUrl' => $this->pictures->of($u),
                 'slug' => $u->username,
             ])->all(),
         ];

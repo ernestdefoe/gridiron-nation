@@ -13,6 +13,7 @@ use Ernestdefoe\GridironNation\Api\Controller\LiveScoresController;
 use Ernestdefoe\GridironNation\Api\Controller\OnlineNowController;
 use Ernestdefoe\GridironNation\Content\HeroAlignment;
 use Ernestdefoe\GridironNation\Listener\SyncDiscussionLikesCount;
+use Ernestdefoe\GridironNation\Pictures;
 use Flarum\Api\Resource\DiscussionResource;
 use Flarum\Api\Resource\ForumResource;
 use Flarum\Api\Schema;
@@ -143,7 +144,7 @@ $extenders = [
                                 ->whereNotNull('joined_at')
                                 ->orderByDesc('joined_at')
                                 ->orderByDesc('id')
-                                ->first(['id', 'username', 'avatar_url', 'joined_at']);
+                                ->first(['id', 'username', 'email', 'avatar_url', 'joined_at']);
 
                             if (! $user) {
                                 return null;
@@ -153,7 +154,7 @@ $extenders = [
                                 'id' => (int) $user->id,
                                 'username' => $user->username,
                                 'displayName' => $user->display_name ?: $user->username,
-                                'avatarUrl' => $user->avatar_url,
+                                'avatarUrl' => resolve(Pictures::class)->of($user),
                             ];
                         }
                     )),
@@ -172,6 +173,10 @@ $extenders = [
             Schema\Integer::make('likesCount')
                 ->property('likes_count'),
         ]),
+
+    (new Extend\Conditional())
+        // Members' pictures follow the Gravatar extension's settings.
+        ->whenExtensionEnabled('ianm-gravatar', fn () => [new Pictures()]),
 ];
 
 // ── Optional flarum/likes integration ─────────────────────────────────────
