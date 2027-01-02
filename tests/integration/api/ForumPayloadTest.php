@@ -103,7 +103,7 @@ class ForumPayloadTest extends TestCase
         // Members who join in the same second tie on joined_at, and PostgreSQL
         // sorts a NULL joined_at first in a DESC order.
         $db = $this->database();
-        $db->table('users')->whereIn('id', [1, 3])->update(['joined_at' => Carbon::parse('2026-01-01 12:00:00')]);
+        $db->table('users')->whereIn('id', [1, 3])->update(['joined_at' => Carbon::now()->startOfDay()]);
         $db->table('users')->insert(['id' => 4, 'username' => 'nodate', 'email' => 'nodate@machine.local', 'password' => '', 'is_email_confirmed' => 1, 'joined_at' => null]);
 
         $this->assertSame(3, $this->forum()['gridironNewestMember']['id']);
